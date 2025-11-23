@@ -35,18 +35,48 @@ platform = Picture('platform.png', 210, 350)
 ball = Picture('ball.png', 235, 300)
 
 monsters = []
-num_monsters = 24
+n = 9
 
-while True:
-    platform.draw()
-    ball.draw()
+# Loop through each line
+for line in range(3):
+    y = 20 + (line*50) # Initial offset + offset for each line
+    # Loop through each monster in the line
+    for m in range(n):
+        x = 25*(line+1) + (m*50) # Initial offset for each line + offset for each monster
+        monsters.append(Picture('enemy.png', x, y))
+    n -= 1
 
+game_over = False
+
+move_right = False
+move_left = False
+while not game_over:
     for event in pygame.event.get():
         # Uncomment if running locallaly
         # if event.type == pygame.QUIT:
         #     pygame.quit()
         #     exit()
-        pass
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_RIGHT: 
+                move_right = True 
+            elif event.key == pygame.K_LEFT: 
+                move_left = True
+        elif event.type == pygame.KEYUP:
+            if event.key == pygame.K_RIGHT:
+                move_right = False
+            elif event.key == pygame.K_LEFT:
+                move_left = False
+
+    if move_right:
+        platform.rect.x += 3
+    if move_left:
+        platform.rect.x -= 3
+
+    platform.draw()
+    ball.draw()
+
+    for monster in monsters:
+        monster.draw()
 
     pygame.display.update()
     clock.tick(40)
